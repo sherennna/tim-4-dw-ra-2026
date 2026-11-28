@@ -31,8 +31,52 @@ Selama proses ekstraksi, pemprofilan, validasi skema, dan rekonsiliasi pada **Sp
 Seluruh angka pada tabel di atas dapat ditarik ulang secara otomatis dari lapisan Silver (`src.extract.ekstrak_semua()` dan `src.validasi.aturan.tandai_silver()`) serta `log-keputusan.csv` dengan menjalankan `python -m src.ringkasan_sprint1`.
 
 ## Integrasi dan rekonsiliasi
-Seri utama vs pembanding nasional: selisih, penjelasannya (definisi, metode, vintage, granularitas),
-dan hasil analisis revisi dari arsip WDI.
+
+### Bahan dan cara menggabungkan
+Kasus 04 memakai 7 seri nasional: tiga dari BPS (var1393, var1435, var1480), tiga dari WHO GHO (MALARIA_EST_INCIDENCE, M_Est_tob_curr_std, NCDMORT3070), dan satu dari WDI (SH.MLR.INCD.P3). Silver berisi 1058 baris setelah baris kembar dari berkas JSON dan CSV BPS dibuang (sebelumnya 1971 baris, lihat K-020 di `log-keputusan.csv`). Tabel nasional `data/gold/tabel_nasional_periode_x_seri.csv` memuat 27 periode (2000-2025 dan 2030) untuk ketujuh seri, berkunci `periode`.
+
+Sebelum dibandingkan, tiga hal disamakan: kode wilayah (9999 untuk Indonesia di ketiga sumber), bentuk periode (tahun, empat digit), dan satuan baku per seri di Silver. Periode yang hanya ada di satu sisi tetap tampil dengan status `hanya_utama` atau `hanya_pembanding`. Selisih dihitung sebagai nilai seri utama dikurangi pembanding, tidak dibulatkan, dan tidak dipaksa sama.
+
+### Pasangan yang dibandingkan
+Tabel lengkap ada di `data/gold/tabel_rekonsiliasi.csv` (87 baris, 33 berpasangan).
+
+| Seri utama vs pembanding | Berpasangan | Tanpa pasangan (hanya utama / hanya pembanding) | Selisih min / median / maks | Kategori |
+|---|---|---|---|---|
+| var1393 vs MALARIA_EST_INCIDENCE | 12 (2010-2021) | 0 / 12 | -6.125 / -3.175 / -1.614 | cakupan berbeda 7, belum terjelaskan 5 |
+| var1393 vs SH.MLR.INCD.P3 | 12 (2010-2021) | 0 / 13 | -6.13 / -3.175 / -0.44 | cakupan berbeda 7, belum terjelaskan 5 |
+| var1435 vs M_Est_tob_curr_std | 5 (2015, 2020, 2021, 2022, 2025) | 6 / 5 | -10.02 / -9.11 / -7.02 | definisi berbeda 5 |
+| var1480 vs NCDMORT3070 | 4 (2007, 2013, 2016, 2018) | 0 / 18 | 0.5 / 5.85 / 9.8 | definisi berbeda 4 |
+
+Selisih median seluruh 33 pasangan adalah -3.229. Angka ini hanya ringkasan: ia mencampur satuan persen dan per 1.000 penduduk sehingga bukan ukuran kualitas. Di dalam jendela analisis bersama 2015-2021 (K-019) jatuh 7 pasangan untuk tiap pembanding var1393, 3 untuk var1435, dan 2 untuk var1480.
+
+### Penjelasan tiap kategori
+Kategori ditetapkan dengan urutan: definisi, cakupan, metode, vintage, lalu belum terjelaskan bila tidak ada yang cocok. Setiap baris menyimpan dasar, bukti, dan status penjelasan (terdokumentasi 4, didukung data 14, dugaan 15).
+
+**Cakupan berbeda (14 baris: var1393 vs WHO dan vs WDI, 2010-2016).** Konstruknya sama, yaitu insiden kasus baru malaria per 1.000, tetapi penyebutnya berbeda. Seri BPS dibagi seluruh penduduk, sedangkan WHO dan WDI membagi dengan penduduk berisiko dan memakai estimasi kasus yang sudah disesuaikan untuk pelaporan yang tidak lengkap. Pada 2010-2016 nilai WHO selalu 4.125 sampai 4.671 kali nilai BPS (WDI: 4.128 sampai 4.671), dengan selisih -6.125 sampai -3.120. Rasio yang stabil sesuai dengan perbedaan penyebut yang tetap, karena WHO memakai proporsi penduduk berisiko yang sama sepanjang seri. Statusnya didukung data: metadata WHO mendukung penjelasan penyebut, sedangkan penyebut BPS var1393 kami ambil dari satuan di Silver dan belum dikonfirmasi lewat metadata BPS. Beda metode (kasus terlapor vs estimasi) menjadi penyebab sekunder yang tidak bisa dipisahkan dari beda penyebut dengan data yang ada.
+
+**Belum terjelaskan (10 baris: var1393 vs WHO dan vs WDI, 2017-2021).** Setelah 2016 rasionya patah. WHO/BPS turun dari 4.669 (2016) ke 2.812 (2017) dan berada di 2.618 sampai 3.056 pada 2017-2021 (WDI/BPS: 1.393 sampai 2.917). Selisih WHO menyempit ke -1.912 sampai -1.614. Beda penyebut tidak cukup menjelaskan hal ini, karena penyebutnya tetap. Pada 2016-2017 BPS naik dari 0.88 ke 0.99 sementara WHO turun dari 4.109 ke 2.784, dan WDI ikut patah di 2017, jadi patahan ini bukan akibat satu berkas unduhan.
+- *Dugaan:* kelengkapan pelaporan malaria di Indonesia membaik sekitar 2016-2017 sehingga kasus terlapor BPS naik dan faktor penyesuaian underreporting WHO turun. Alternatifnya, definisi atau cakupan seri BPS berubah.
+- *Belum diperiksa:* metadata BPS var1393 dan catatan kelengkapan pelaporan Indonesia di World Malaria Report.
+
+Catatan WDI vs WHO: nilai WDI sama dengan WHO yang dibulatkan dua desimal pada 2000-2018 (19 periode), lalu menyimpang mulai 2019. WDI/WHO bernilai 0.690 (2019), 0.689 (2020), 0.532 (2021), 0.480 (2022), dan 0.467 (2023). WDI juga punya nilai 2024 (2.23), sedangkan berkas WHO kami berakhir di 2023. Dugaan kami WDI memuat rilis WHO yang berbeda dari berkas GHO kami, tetapi tanggal rilisnya belum ditemukan, sehingga kami tidak mengategorikannya sebagai vintage berbeda.
+
+**Definisi berbeda (9 baris).**
+- *var1435 vs M_Est_tob_curr_std (5 baris).* WHO menghitung penggunaan tembakau apa pun (termasuk rokok, kretek, dan tembakau tanpa asap) pada usia 15 tahun ke atas, terstandardisasi usia, hasil model. [Tulis definisi var1435 dari metadata BPS di sini.] WHO selalu lebih tinggi, dengan selisih -10.02 sampai -7.02 (median -9.11) dan rasio WHO/BPS 1.233 sampai 1.352. Arahnya juga berbeda: BPS turun dari 30.08 (2015) ke 28.69 (2020), WHO naik dari 37.1 ke 37.8. Nilai WHO 2025 adalah proyeksi.
+- *var1480 vs NCDMORT3070 (4 baris).* var1480 adalah prevalensi hipertensi, sedangkan NCDMORT3070 adalah peluang meninggal pada usia 30-70 dari penyakit kardiovaskular, kanker, diabetes, dan penyakit pernapasan kronis. Keduanya berupa persen tetapi mengukur hal yang berbeda. Selisihnya 5.5 (2007), 0.5 (2013), 6.2 (2016), dan 9.8 (2018). Selisih 0.5 pada 2013 kebetulan dan bukan tanda keduanya setara: NCDMORT3070 turun terus (26.2 ke 24.3), sedangkan var1480 naik-turun (31.7, 25.8, 30.9, 34.1), dan titik 2016 var1480 hanya tersedia di tingkat nasional (K-018).
+
+**Metode berbeda dan vintage berbeda (0 baris).** Dua kategori ini tidak dipakai sebagai kategori utama karena bukti yang ada belum cukup memisahkannya dari penyebab lain. Keduanya hanya muncul sebagai penyebab sekunder (metode, pada pasangan malaria) dan sebagai dugaan (vintage, WDI vs WHO).
+
+### Keterbatasan
+- Rekonsiliasi hanya di tingkat nasional, karena WHO dan WDI tidak punya angka provinsi.
+- Kategori *didukung data* dan *dugaan* belum dikonfirmasi lewat metadata BPS.
+
+### Menarik ulang angka
+- Semua jumlah baris, selisih, rasio, kategori, dan status: `data/gold/tabel_rekonsiliasi.csv`, dicetak ulang oleh `python src/cek_angka_laporan.py`.
+- Nilai WDI vs WHO dan jumlah periode: `data/gold/tabel_nasional_periode_x_seri.csv`.
+- Silver 1971 menjadi 1058 baris: `log-keputusan.csv` K-020 (dampak_baris 913).
+- Jendela analisis 2015-2021: K-019. Grid var1480: K-018.
+
+Sumber metadata: [WDI SH.MLR.INCD.P3](https://databank.worldbank.org/metadataglossary/world-development-indicators/series/SH.MLR.INCD.P3), [SDG 3.3.3](https://unstats.un.org/sdgs/metadata/files/Metadata-03-03-03.pdf), [WHO tembakau (definisi)](https://www.who.int/data/gho/indicator-metadata-registry/imr-details/5584), [WHO NCD 30-70](https://www.who.int/data/gho/data/indicators/indicator-details/GHO/probability-of-dying-between-exact-ages-30-and-70-from-any-of-cardiovascular-disease-cancer-diabetes-or-chronic-respiratory-(-)).
 
 ## Validasi dan reproduksibilitas
 Skema validasi (aturan, hasil lolos/gagal), waktu `python pipeline.py` dari nol, perbandingan pandas

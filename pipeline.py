@@ -9,7 +9,7 @@ sebagai skrip terpisah di src/skala/ karena memakai unduhan tambahan.
 import sys
 import time
 
-from src import ekstraksi, gold, silver, validasi, muat_sql
+from src import ekstraksi, gold, silver, validasi, rekonsiliasi, muat_sql
 from src.common.manifest import periksa
 
 
@@ -22,6 +22,8 @@ def main():
                           ("silver", lambda h: silver.jalankan(h["ekstraksi"])),
                           ("gold", lambda h: gold.jalankan(h["silver"])),
                           ("validasi", lambda h: validasi.jalankan(h["silver"], h["gold"])),
+                          ("validasi", lambda h: validasi.jalankan(h["silver"], ...)),
+                          ("rekonsiliasi", lambda h: rekonsiliasi.jalankan(h["silver"])),
                           ("sql", lambda h: muat_sql.muat_ke_sql())]:
         mulai = time.time()
         hasil[nama] = langkah(hasil)
