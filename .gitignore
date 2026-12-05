@@ -1,5 +1,8 @@
-.venv/
+﻿.venv/
 __pycache__/
 *.pyc
 data/db/
 *.duckdb
+data/raw/
+data/KASUS.md
+data/LISENSI.md
