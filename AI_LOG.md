@@ -1,4 +1,4 @@
-﻿# AI_LOG — Kelompok 4 (Kelas RA)
+# AI_LOG — Kelompok 4 (Kelas RA)
 
 Satu baris per pemakaian AI yang bermakna (ChatGPT, Claude, Copilot, Bravais, dan sejenisnya).
 Ringkas dan jujur; transkrip penuh tidak diminta. Yang dinilai bukan "pakai AI atau tidak",
