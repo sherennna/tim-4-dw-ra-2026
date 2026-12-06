@@ -4,7 +4,7 @@ Satu dokumen bersama, enam bagian. Angka harus dapat ditarik ulang dari `data/si
 dan `log-keputusan.csv` yang sudah di-*commit*.
 
 ## Ringkasan
-Proyek ini mengerjakan **Kasus 04 — Penyakit Menular dan Faktor Risiko (SDG 3)** untuk 38 provinsi Indonesia menggunakan tiga seri utama BPS (\ar1393\ insidens malaria 2010–2021, \ar1480\ prevalensi tekanan darah tinggi 2007–2018, dan \ar1435\ persentase merokok usia ≥15 tahun 2015–2025) serta empat seri pembanding nasional dari World Bank WDI (\SH.MLR.INCD.P3\) dan WHO Global Health Observatory (\MALARIA_EST_INCIDENCE\, \NCDMORT3070\, dan \M_Est_tob_curr_std\). Temuan utama kualitas data menunjukkan bahwa seluruh selisih besar dan nilai ekstrem lintas sumber—seperti lonjakan insidens malaria di kawasan timur Indonesia serta selisih 2,6–4,7 kali lipat antara angka malaria BPS dan estimasi WHO/WDI—merupakan konsekuensi perbedaan penyebut populasi (*penduduk total* vs *penduduk berisiko*), definisi indikator, dan pemekaran wilayah administratif sehingga wajib dipertahankan dan dijelaskan secara eksplisit melalui tabel rekonsiliasi alih-alih dihapus sebagai *outlier*.
+Proyek ini mengerjakan **Kasus 04 — Penyakit Menular dan Faktor Risiko (SDG 3)** untuk 38 provinsi Indonesia menggunakan tiga seri utama BPS (\\var1393\ insidens malaria 2010–2021, \ar1480\ prevalensi tekanan darah tinggi 2007–2018, dan \ar1435\ persentase merokok usia ≥15 tahun 2015–2025) serta empat seri pembanding nasional dari World Bank WDI (\SH.MLR.INCD.P3\) dan WHO Global Health Observatory (\MALARIA_EST_INCIDENCE\, \NCDMORT3070\, dan \M_Est_tob_curr_std\). Temuan utama kualitas data menunjukkan bahwa seluruh selisih besar dan nilai ekstrem lintas sumber—seperti lonjakan insidens malaria di kawasan timur Indonesia serta selisih 2,6–4,7 kali lipat antara angka malaria BPS dan estimasi WHO/WDI—merupakan konsekuensi perbedaan penyebut populasi (*penduduk total* vs *penduduk berisiko*), definisi indikator, dan pemekaran wilayah administratif sehingga wajib dipertahankan dan dijelaskan secara eksplisit melalui tabel rekonsiliasi alih-alih dihapus sebagai *outlier*.
 
 ## Data dan lineage
 - **Sumber dan format mentah (Bronze):** 16 berkas mentah di `data/raw/` yang diunduh pada 17-20 Oktober 2026 dari tiga sumber resmi: BPS Web API (format JSON dan CSV untuk `var1393`, `var1480`, `var1435`), WHO Global Health Observatory / GHO (format JSON untuk `MALARIA_EST_INCIDENCE`, `NCDMORT3070`, `M_Est_tob_curr_std`), dan World Bank WDI (format CSV dan SDMX-XML untuk `SH.MLR.INCD.P3`). Tidak dilakukan penarikan ulang API di luar snapshot resmi agar seluruh tim bekerja pada *freeze* data yang identik.
@@ -79,11 +79,9 @@ Catatan WDI vs WHO: nilai WDI sama dengan WHO yang dibulatkan dua desimal pada 2
 Sumber metadata: [WDI SH.MLR.INCD.P3](https://databank.worldbank.org/metadataglossary/world-development-indicators/series/SH.MLR.INCD.P3), [SDG 3.3.3](https://unstats.un.org/sdgs/metadata/files/Metadata-03-03-03.pdf), [WHO tembakau (definisi)](https://www.who.int/data/gho/indicator-metadata-registry/imr-details/5584), [WHO NCD 30-70](https://www.who.int/data/gho/data/indicators/indicator-details/GHO/probability-of-dying-between-exact-ages-30-and-70-from-any-of-cardiovascular-disease-cancer-diabetes-or-chronic-respiratory-(-)).
 
 ## Validasi dan reproduksibilitas
-- **Skema validasi otomatis (\src/validasi/silver.py\ dan \src/validasi/gold.py\):** Seluruh **9 dari 9 aturan validasi lolos 100%** (5 aturan pada lapis Silver untuk **1.058 baris** dan 4 aturan pada lapis Gold untuk **886 baris** \panel_provinsi\, **172 baris** \
-asional\, serta **87 baris** \ekonsiliasi_nasional\ dengan **33 baris** berpasangan):
-  - \S1–S5\ (Validasi Silver & \src.common.skema\): kelengkapan kolom wajib, ketiadaan nilai \NaN\ pada kunci primer, keunikan kunci komposit \(sumber, seri_kode, wilayah_kode, periode, rincian, _berkas_raw)\, keterlacakan hash \_sha256_raw\ terhadap \MANIFEST.csv\, serta penandaan boolean \	andai_outlier\ tanpa menghapus nilai asli.
-  - \G1_kunci_panel_gold_unik\: **LULUS** (\panel_provinsi = 886\ baris, duplikat = \ \; \
-asional = 172\ baris, duplikat = \ \).
+- **Skema validasi otomatis (\src/validasi/silver.py\ dan \src/validasi/gold.py\):** Seluruh **9 dari 9 aturan validasi lolos 100%** (5 aturan pada lapis Silver untuk **1.058 baris** dan 4 aturan pada lapis Gold untuk **886 baris** \panel_provinsi\, **172 baris** \\nasional\, serta **87 baris** \rekonsiliasi_nasional\ dengan **33 baris** berpasangan):
+  - \S1–S5\ (Validasi Silver & \src.common.skema\): kelengkapan kolom wajib, ketiadaan nilai \NaN\ pada kunci primer, keunikan kunci komposit \(sumber, seri_kode, wilayah_kode, periode, rincian, _berkas_raw)\, keterlacakan hash \_sha256_raw\ terhadap \MANIFEST.csv\, serta penandaan boolean \\tandai_outlier\ tanpa menghapus nilai asli.
+  - \G1_kunci_panel_gold_unik\: **LULUS** (\panel_provinsi = 886\ baris, duplikat = \ \; \\nasional = 172\ baris, duplikat = \ \).
   - \G2_satu_satuan_per_indikator_gold\: **LULUS** (\7\ indikator diperiksa, pelanggaran satuan = \ \).
   - \G3_keterlacakan_sel_gold_ke_silver\: **LULUS** (\886/886\ sel panel Gold terlacak ke baris Silver melalui \silver_row_id\, baris yatim = \ \).
   - \G4_kategori_rekonsiliasi_berpasangan\: **LULUS** (\33/33\ baris berpasangan memiliki kategori penyebab selisih terisi, kategori kosong = \ \).
@@ -91,7 +89,7 @@ asional = 172\ baris, duplikat = \ \).
   - Eksekusi \python pipeline.py\ dari data mentah yang sudah diunduh berjalan dalam **3,1 detik** (ekstraksi \ ,4s\, Silver \ ,6s\, Gold \1,3s\, validasi \ ,3s\, rekonsiliasi \ ,1s\, pemuatan DuckDB SQL \ ,4s\).
   - Uji reproduksi penuh dari klon bersih (termasuk \git clone\, pembuatan virtual environment, \pip install -r requirements.txt\, \python unduh_data.py --kasus 4\, \python pipeline.py\, dan pemeriksaan skema Silver) selesai dalam **209,99 detik (~3 menit 30 detik)** tanpa campur tangan manual (memenuhi batas ≤ 15 menit).
 - **Perintah reproduksi (selaras dengan \README.md\):**
-\\\ash
+\\\\bash
 git clone https://github.com/sherennna/tim-4-dw-ra-2026.git && cd tim-4-dw-ra-2026
 python -m venv .venv && source .venv/bin/activate  # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
@@ -102,17 +100,17 @@ python -m src.common.skema data/silver/silver.parquet
 - **Keterbatasan yang tersisa:**
   1. Tahap skala arsip WDI 142 rilis (\python unduh_data.py --arsip-wdi\) serta tolok ukur perbandingan kinerja *pandas* vs *DuckDB/Dask* belum dikerjakan dan tidak dimasukkan ke dalam klaim metrik.
   2. Rekonsiliasi lintas sumber hanya dapat dilakukan pada tingkat nasional (\wilayah_kode = 9999\) karena seri pembanding WHO GHO dan World Bank WDI tidak menyediakan disagregasi tingkat provinsi.
-  3. Konfirmasi penyebut populasi serta perubahan metode pelaporan malaria pada seri BPS \ar1393\ pasca-2016 masih bertumpu pada metadata skema Silver dan belum diverifikasi langsung ke dokumen kuesioner/metadata internal BPS.
+  3. Konfirmasi penyebut populasi serta perubahan metode pelaporan malaria pada seri BPS \\var1393\ pasca-2016 masih bertumpu pada metadata skema Silver dan belum diverifikasi langsung ke dokumen kuesioner/metadata internal BPS.
 
 ## Pembagian kerja
 | Anggota | NIM | Komponen | Tugas sampingan | Bagian laporan yang ditulis |
 | :--- | :--- | :--- | :--- | :--- |
 | **Djofy Prianda Banu** | \124450117\ | Validasi dan dokumentasi | Koordinator | Ringkasan, Validasi dan reproduksibilitas, Pembagian kerja, serta penyusunan \README.md\ dan kamus data |
 | **Sherena Florencia** | \124450023\ | Ekstraksi, profil, dan pembersihan | Penjaga Data & Evaluasi | Data dan lineage (ekstraksi JSON/CSV/XML & lineage SHA-256) |
-| **Jacinda Kesya Alvara** | \124450027\ | Transformasi dan panel Gold | Integrator | Transformasi skema Gold (\panel_provinsi\ & \
-asional\) dan aturan kanonik (\K-023\–\K-025\) |
+| **Jacinda Kesya Alvara** | \124450027\ | Transformasi dan panel Gold | Integrator | Transformasi skema Gold (\panel_provinsi\ & \\nasional\) dan aturan kanonik (\K-023\–\K-025\) |
 | **Talitha Justine** | \124450076\ | Integrasi, penyimpanan SQL, dan rekonsiliasi | Analis Utama | Masalah data dan penanganannya, Integrasi dan rekonsiliasi nasional, serta penyimpanan DuckDB SQL |
-| **Jihan Putri Yani** | \121450161\ | Profil, pembersihan, dan uji reproduksi | Reproduksi & Demo | Analisis kelengkapan matriks panel 38 provinsi (\eports/kelengkapan-panel.md\) dan pemprofilan awal |
+| **Jihan Putri Yani** | \121450161\ | Profil, pembersihan, dan uji reproduksi | Reproduksi & Demo | Analisis kelengkapan matriks panel 38 provinsi (\reports/kelengkapan-panel.md\) dan pemprofilan awal |
 ### Bantuan Pengerjaan Lintas Anggota — Sprint 1
 - **Kartu #7 (Tahap 3 — Grid 38 Provinsi × Periode & Strategi Missing):** Djofy Prianda Banu (`124450117`) membantu menyusun dan menjalankan modul `src/silver/grid.py`, menghasilkan laporan `reports/kelengkapan-panel.md` dan `reports/kelengkapan-panel.csv`, serta mencatat keputusan `K-015` s.d. `K-019` di `log-keputusan.csv` atas nama pemilik tugas Jihan Putri Yani (`121450161`).
+
 
