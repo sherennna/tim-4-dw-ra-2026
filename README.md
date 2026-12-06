@@ -1,4 +1,3 @@
-@"
 # Kasus 04 — Penyakit Menular dan Faktor Risiko (SDG 3)
 
 Repositori proyek **Capstone Data Wrangling: Indikator SDG Indonesia dari Banyak Sumber** oleh **Kelompok 4 (Kelas RA 2026)**, Program Studi Sains Data, Institut Teknologi Sumatera (ITERA). Proyek ini membangun *pipeline* pemrosesan data yang dapat direproduksi sepenuhnya dari data mentah (Bronze) hingga tabel panel siap analisis (Gold), penyimpanan basis data relasional (DuckDB SQL), serta rekonsiliasi lintas sumber.
@@ -97,4 +96,3 @@ python -m src.common.skema data/silver/silver.parquet
 
 ## Lisensi
 Kode sumber menggunakan lisensi **MIT** (\`LICENSE\`). Data sumber dan tabel turunan mengikuti ketentuan atribusi BPS, World Bank (WDI), dan WHO Global Health Observatory (ODbL 1.0).
-| Set-Content -Encoding utf8 README.md
