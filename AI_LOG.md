@@ -1,4 +1,4 @@
-﻿# AI_LOG — Kelompok 4 (Kelas RA)
+# AI_LOG — Kelompok 4 (Kelas RA)
 
 Satu baris per pemakaian AI yang bermakna (ChatGPT, Claude, Copilot, Bravais, dan sejenisnya).
 Ringkas dan jujur; transkrip penuh tidak diminta. Yang dinilai bukan "pakai AI atau tidak",
@@ -10,4 +10,3 @@ melainkan "mengerti atau tidak" — isi kolom terakhir dengan apa yang Anda ubah
 | 2026-11-25 | 124450117 | Gemini | Merancang struktur aturan validasi Gold (src/validasi/gold.py) dan pengujian pytest | Menambahkan aturan G3_keterlacakan_sel_gold_ke_silver menggunakan silver_row_id serta memperbaiki penamaan kolom agar cocok dengan keluaran src/gold/bangun.py |
 | 2026-12-06 | 124450117 | Gemini | Menyusun struktur README.md halaman depan portofolio, laporan individu 124450117.md, dan skrip uji reproduksi klon bersih | Menyesuaikan angka metrik aktual hasil eksekusi lokal (1.058 baris Silver, 886 panel Gold, waktu klon bersih 209,99 detik) dan memperbaiki format karakter PowerShell |
 
-| 2026-11-24 | 124450076 | ChatGPT | Membantu menyusun DDL kunci primer komposit DuckDB (sql/schema.sql) dan skrip penggabungan pasangan rekonsiliasi lintas sumber | Mengubah kunci primer ekonsiliasi_nasional menjadi komposit (pasangan, periode) dan menambahkan pemisahan kategori cakupan berbeda, definisi berbeda, serta elum terjelaskan |
