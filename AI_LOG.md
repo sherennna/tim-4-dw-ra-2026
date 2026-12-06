@@ -11,3 +11,5 @@ melainkan "mengerti atau tidak" — isi kolom terakhir dengan apa yang Anda ubah
 | 2026-12-06 | 124450117 | Gemini | Menyusun struktur README.md halaman depan portofolio, laporan individu 124450117.md, dan skrip uji reproduksi klon bersih | Menyesuaikan angka metrik aktual hasil eksekusi lokal (1.058 baris Silver, 886 panel Gold, waktu klon bersih 209,99 detik) dan memperbaiki format karakter PowerShell |
 
 | 2026-11-24 | 124450076 | ChatGPT | Membantu menyusun DDL kunci primer komposit DuckDB (sql/schema.sql) dan skrip penggabungan pasangan rekonsiliasi lintas sumber | Mengubah kunci primer ekonsiliasi_nasional menjadi komposit (pasangan, periode) dan menambahkan pemisahan kategori cakupan berbeda, definisi berbeda, serta elum terjelaskan |
+| 2026-11-25 | 124450023 | ChatGPT | Membantu merancang logika transformasi src/gold/bangun.py untuk memisahkan panel_provinsi dan 
+asional serta menyematkan silver_row_id | Menyesuaikan filter rincian agregat total (TOTAL dan YEARS30-69) dan menambahkan pelacakan sal_angka_nasional agar sesuai dengan skema validasi Gold |
