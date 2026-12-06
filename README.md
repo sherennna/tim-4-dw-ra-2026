@@ -96,4 +96,3 @@ python -m src.common.skema data/silver/silver.parquet
 
 ## Lisensi
 Kode sumber menggunakan lisensi **MIT** (\`LICENSE\`). Data sumber dan tabel turunan mengikuti ketentuan atribusi BPS, World Bank (WDI), dan WHO Global Health Observatory (ODbL 1.0).
-| Set-Content -Encoding utf8 README.md
